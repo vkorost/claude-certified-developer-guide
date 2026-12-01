@@ -174,7 +174,7 @@ The documentation vaults, the pipeline, and the working files are not published.
 
 ## Coverage cutoff
 
-Documentation sources were consulted through September 2026, and the exam guide is the current published version. The Claude platform, Claude Code and MCP are under active development, and the model lineup in particular moves faster than any book about it. The text documents behaviour as of its writing date. Verify time-sensitive claims against current documentation before relying on them for a production decision or for the exam.
+Documentation sources were consulted through September 2026 for the original chapters, and re-fetched on 30 November 2026 for the December revision, which is why an endnote's access date tells you which pass wrote the sentence above it. The exam guide is the edition effective 7 December 2026. The Claude platform, Claude Code and MCP are under active development, and the model lineup in particular moves faster than any book about it. The text documents behaviour as of its writing date. Verify time-sensitive claims against current documentation before relying on them for a production decision or for the exam.
 
 ## AI assistance, scope of
 
