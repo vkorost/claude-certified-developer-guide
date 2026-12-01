@@ -58,15 +58,25 @@ The **writable channel** (ch. 20). Everything an injected instruction can reach:
 
 **Batch API**. Asynchronous processing for work nobody is waiting on, priced at a discount against synchronous calls. The discount stacks with other pricing modifiers (ch. 3, ch. 8).
 
+**Citations**. The mechanism, not the request, that grounds an answer in supplied documents: the API chunks each document, and Claude returns text blocks carrying the passages that support each claim. Granularity follows the document type rather than a parameter, and it cannot be combined with structured outputs, which returns a 400 (ch. 25).
+
 **Context window**. The capacity a single request has for everything it carries: system prompt, tools, conversation history, retrieved material, and the output for the turn. It is working memory rather than storage, and caching changes what those tokens cost rather than whether they occupy room (ch. 1, ch. 7).
 
 **Effort**. A setting governing how much work goes into producing the response. It is independent of model choice and of thinking, which makes model, thinking and effort three settings rather than one quality dial (ch. 1).
 
 **Fast mode**. A speed setting, buying output tokens per second at premium pricing. It does not buy capability (ch. 1).
 
-**Hook**. A deterministic action the runtime executes at a defined point in the sequence, regardless of what the model decided. It is where an absolute prohibition belongs, because a context file cannot enforce one (ch. 14, ch. 21).
+**Frontmatter**. The YAML block between `---` markers at the top of a `SKILL.md` or agent file, carrying the fields that decide the command name, who may invoke it, which tools are pre-approved for the invoking turn, and whether it runs in a forked subagent. Claude Code ignores a field it does not recognise; the packaging path rejects one, which is why the same file can work locally and fail to ship (ch. 24).
+
+**Golden set**. Stored cases each paired with its correct answer, which is what makes code-based grading possible: the verdict reduces to a comparison rather than a judgement. It is the cheapest reliable grader and the right answer whenever expected outputs are stable and known in advance (ch. 19).
+
+**Hook**. A deterministic action the runtime executes at a defined point in the sequence, regardless of what the model decided. It is where an absolute prohibition belongs, because a context file cannot enforce one. Exit code `2` is the blocking one; on `PreToolUse` the call it was checking is refused (ch. 14, ch. 21, ch. 24).
 
 **Idempotent**. Safe to repeat. Any retry crossing a boundary that writes performs a second write unless the operation is idempotent, which is why retry policy and write design are one decision (ch. 19).
+
+**LLM-as-judge**. A model grading another model's output against a written rubric. It is an instrument only once its agreement with human-labelled data has been measured and is re-measured as things move; before that it returns a confident number of unknown meaning. A constrained verdict and reasoning before scoring are what make it readable at scale (ch. 19).
+
+**Marketplace**. A repository or directory holding a `.claude-plugin/marketplace.json` that lists plugins and where to fetch each one. A catalogue rather than a hosted store, added once and then installed from by qualified name. A marketplace your own organisation publishes is third-party (ch. 24).
 
 **MCP configuration scope**. Who loads a server, and nothing else. `local` is private to one project, `project` lives in a committed `.mcp.json` and reaches everyone who clones the repository, and `user` is private to you across every project (ch. 10).
 
@@ -74,7 +84,7 @@ The **writable channel** (ch. 20). Everything an injected instruction can reach:
 
 **Messages API**. The synchronous request path, and stateless. The full conversational history goes up on every call, no handle identifies a conversation, and anything absent from the request is absent from the model's view (ch. 3, ch. 16).
 
-**Plugin**. Skills, agents, hooks and MCP servers bundled into one versioned installable unit, which is how a chosen set travels to a team. Plugin skills are namespaced with the plugin's name so two plugins can ship a skill of the same name (ch. 11).
+**Plugin**. Skills, agents, hooks and MCP servers bundled into one versioned installable unit, under a manifest at `.claude-plugin/plugin.json`, which is how a chosen set travels to a team. It is a container rather than a further mechanism: each of those components works on its own, so a plugin answers how many ship together and not which one to use. Plugin skills are namespaced with the plugin's name so two plugins can ship a skill of the same name (ch. 11, ch. 24).
 
 **Prompt caching**. Charging a reduced rate for a prefix seen before. Prefixes assemble in one order, tools then system then messages, and a change at any level invalidates that level and everything after it. The five-minute duration writes at 1.25x input price and the hour at 2x (ch. 8).
 
@@ -88,8 +98,10 @@ The **writable channel** (ch. 20). Everything an injected instruction can reach:
 
 **`Retry-After`**. The header saying when to try again. Its absence carries information: a `429` raised by a spend cap carries no such header and keeps failing until access is restored, so retrying it turns a billing problem into an outage (ch. 2).
 
-**Skill**. A packaged procedure Claude loads and follows, as against a tool it calls. It carries knowledge about how work gets done and cannot reach a system holding live state on its own (ch. 11).
+**Search result block**. The `search_result` content block that carries retrieved material, either returned by a tool for dynamic retrieval or supplied directly for pre-fetched content. Its `source` is any stable string, a URL or an internal identifier. Citations are off by default on these and are all-or-nothing across a request (ch. 25).
 
-**Subagent**. A unit running in its own context-isolated thread, with its own model, system prompt, tools, connected servers and skills. It starts empty and inherits no Skills from its parent, so whatever the next stage needs has to be written into the launching prompt (ch. 7, ch. 11, ch. 12).
+**Skill**. A packaged procedure Claude loads and follows, as against a tool it calls. It carries knowledge about how work gets done and cannot reach a system holding live state on its own. It is also what a slash command now is: a Skill is invoked as `/name`, and its rendered text enters the conversation once and stays, since the file is not re-read on later turns (ch. 11, ch. 24).
+
+**Subagent**. A unit running in its own context-isolated thread, with its own model, system prompt, tools, connected servers and skills. It starts empty and inherits no Skills from its parent, so whatever the next stage needs has to be written into the launching prompt. Preloading reverses the usual economics: a normal session loads Skill descriptions and not bodies, while a subagent with preloaded Skills receives the full text at startup (ch. 7, ch. 11, ch. 12, ch. 24).
 
 **Zero-shot, one-shot and few-shot**. Three prompting modes separated by how many worked examples the prompt carries. Zero-shot describes the task and supplies none. Examples cost input tokens on every call, which makes the choice a priced one (ch. 1).

@@ -49,6 +49,8 @@ A **pinned ID is not a frozen system**. The **serving layer** around the weights
 
 The **drop-in that is only a string change** is what this produces. The request shape survives a generation and several other things do not. On Claude Opus 4.7 and later, a non-default `temperature`, `top_p` or `top_k` **returns a `400`**, and so do manual thinking budgets and assistant prefill. A request without a thinking field ran **without thinking** on Claude Opus 4.8 and thinks on Claude Opus 5, putting **reasoning tokens** under a **`max_tokens` cap** sized without them.<sup>[5]</sup>
 
+So a release is planned rather than taken, and **the plan is a regression evaluation that exists before the switch**. The sequence has an order that matters: **pin the behaviour you have** by running the suite on the current ID and keeping the results, **run the same suite on the candidate**, and **compare per case** rather than on the mean, because a model change is exactly the event that **repairs one group and breaks another** while the average holds still. A suite built after a regression is reported is not a regression suite; it is an investigation. Chapter 19 owns how that suite is built and how its judge is calibrated.
+
 The **quietest failure raises nothing**. Instructions accumulate for the model that needed them, and a **newer one obeys them literally**: prompts tuned for Claude Opus 4.8 **cost 36% more per ticket** on Claude Opus 5 for no gain in accuracy, and an **audit took 14% off** while raising it.<sup>[1]</sup> Nothing breaks. The bill moves, and a model choice turns out to carry a **maintenance schedule**; chapter 18 owns pinning it.
 
 ## How Wrong Answers Are Built on This Material
@@ -75,6 +77,7 @@ One habit transfers past the table. For every option, say which of the **three n
 - **Capability and price** rise together across **Claude Haiku 4.5**, **Claude Sonnet 5**, **Claude Opus 5**, **Claude Fable 5**, each step roughly **doubling per-token price**. Rosters go stale: **confirm the lineup** when you build.
 - Compare on **cost per completed task**, not per token, because a stronger model uses fewer turns. **Price the hardest tenth**: a **failed task bills** its **tokens**, the **retry**, and the **downstream damage**.
 - An **eval promotes a model change**, both ways: **step up** when a measurement shows the **bar missed** on your **hardest cases**, **step down** when one shows a **cheaper tier holding** it.
+- A **release is planned with a regression suite that already exists**: **pin the current behaviour** by running it on the ID in production, **run the same suite on the candidate**, and **compare case by case**, because a model change is the event most likely to **repair one group and break another** behind an unchanged average.
 - Reasoning modes vary by model: **`xhigh` and `max` are absent** on some, **adaptive thinking** is always on at the frontier and **cannot be disabled** there, and **Claude Haiku 4.5** has **no interleaved thinking**.
 - **Fast mode buys latency alone**: the **same model**, **no capability change**, **2.5 times the output tokens** per second, at double the standard rate.
 - A **dateless model ID** is a **fixed snapshot**, never a pointer to the newest, while **pre-4.6 short names point** at the latest dated snapshot. **Weights stay fixed** and the **serving layer does not**.

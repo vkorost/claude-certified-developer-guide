@@ -41,6 +41,26 @@ Read that stack as a **question about audience**. A setting everyone on a projec
 
 Two named failures follow. **Environment variables carrying a team decision** leave the value on one machine, **unreviewed and unversioned**. **Documentation offered as configuration**, a wiki page or a preamble each developer pastes, depends on humans repeating themselves exactly, and nothing loads it.
 
+## Five Surfaces, Three of Which Share One Settings Stack and Two of Which Do Not
+
+Claude Code runs on the **terminal**, in **IDE extensions**, in a **desktop app**, and on the **web**, with the phone app as a fifth way in.<sup>[11]</sup> A scenario naming a surface is almost never asking about its features. It is asking **which configuration that surface receives**, and the five sort into three groups by that question alone.
+
+| Surface | Where the work happens | What it reads |
+|---|---|---|
+| Terminal CLI | Your machine | The full settings stack above |
+| Desktop app, local session | Your machine | The same stack, **the same files** |
+| IDE extension | Your machine | The same stack, **the same files** |
+| Web, meaning a cloud session | **Anthropic-managed infrastructure** | **Not** your local user settings, and **not** your local plugins |
+| Phone app | **Somewhere else entirely** | Whatever the session it connects to reads |
+
+**The first three are one environment with three front doors.** A setting applied at user scope in the terminal is in force in the desktop app's local sessions and in the VS Code extension on that computer, because **all three read the same settings files**.<sup>[12]</sup>
+
+**The fourth breaks the inheritance deliberately.** A cloud session, including one opened in a browser, **does not read your local `~/.claude/settings.json`** and **does not load the plugins your local settings enable**.<sup>[13]</sup> So a standing grant that lives in your user file is not a standing grant in the cloud, and the committed project file is the only one of the four that travels there. That turns the audience rule above into something sharper: **the committed project file is the only configuration that reaches both a teammate and a cloud run.**
+
+**The fifth is not an environment at all.** The phone app is **a client for Claude Code sessions rather than a place where code runs**, reaching a cloud session, a session on your own machine through Remote Control, or the desktop app.<sup>[14]</sup> They differ in **where the work happens**, which is the only property that decides what configuration applies. A question about running something from a phone is a question about the session on the other end.
+
+The anti-pattern is **a surface mistaken for an environment**. An option that configures the tool for one surface, when the scenario's requirement is that the behaviour hold wherever the work runs, has answered a question about a front door with a change to one doorway.
+
 ## Context Files Layer Instead of Overriding, So a Standard Is Declared Once
 
 `CLAUDE.md` is the **persistent instruction file**, **loaded at the start** of every session.<sup>[5]</sup> It sits at project scope in `./CLAUDE.md` or `./.claude/CLAUDE.md`, at user scope in `~/.claude/CLAUDE.md`, and as a managed policy file.<sup>[6]</sup> Run `/init` and Claude **drafts you a starter** from the repository itself.<sup>[7]</sup>
@@ -59,7 +79,7 @@ Two limits travel with this. **Size degrades adherence**, so keep the file **nea
 | Subagents | `.claude/agents/*.md`, or under `~/.claude` | A separate context window, on delegation |
 | Agent memory | `~/.claude/projects/<project>/memory/` | The `MEMORY.md` index every session, capped at `200` lines or 25KB; topic files on demand |
 
-A **skill is a directory**, and that property decides a recurring scenario.<sup>[8]</sup> A procedure of **instructions plus support scripts** has somewhere to keep them, and its body **costs you no context** until it is used. The same material inside a context file **loads every session** whether the procedure comes up or not, with the **scripts still homeless**. Built as a library it becomes something application code calls, when the requirement was that a session could reach it. Command files still work. **Skills are their successor**.<sup>[6]</sup>
+A **skill is a directory**, and that property decides a recurring scenario.<sup>[8]</sup> A procedure of **instructions plus support scripts** has somewhere to keep them, and its body **costs you no context** until it is used. The same material inside a context file **loads every session** whether the procedure comes up or not, with the **scripts still homeless**. Built as a library it becomes something application code calls, when the requirement was that a session could reach it. Command files still work. **Skills are their successor**.<sup>[6]</sup> This chapter settles what each component is **for**; Chapter 24 owns **authoring one and packaging it** so somebody else can install it.
 
 Subagents run in their **own context window** with their **own tool access**, so a long exploration **returns a summary** and leaves the main conversation clean.<sup>[9]</sup> Agent memory runs the other way. Claude writes it for itself, and being machine-local it **distributes nothing**.<sup>[5]</sup>
 
@@ -99,6 +119,7 @@ Wrong options here describe **configurations real teams ship**. What makes one w
 | A team procedure carries instructions plus support scripts | A skill directory the tool discovers and loads on demand | Inlining it into the context file, or shipping it as a library |
 | The action is hard to undo or reaches beyond the repository | A pause for a human, backed by a deny rule | A mode carried over from whatever the last task needed |
 | A job runs unattended and must behave the same on every machine | Pre-approved tools, a mode that never waits, a fixed output shape | A default that assumes somebody is at a prompt |
+| The same behaviour is required in the terminal and in a cloud session | The committed project file, the only one both read | User settings, or configuring the surface the reporter happened to mention |
 
 One **habit transfers** past the table. Before you compare options, ask what a fresh clone on a **machine nobody has configured** would inherit.
 
@@ -110,6 +131,7 @@ One **habit transfers** past the table. Before you compare options, ask what a f
 - **Scope follows audience**. A rule everyone on the project needs goes in the **committed project file**, which is **versioned, reviewed and present** in a **fresh clone**. **Per-machine variables and written documents** reach nobody.
 - **Context files concatenate**, **broadest scope first**, so **nothing overrides anything**. **Declare a cross-repository standard** once at the **wide scope** and let each repository's file carry only its own; copying or linking **reintroduces drift**.
 - `CLAUDE.md` is **context, not enforcement**, so an **absolute prohibition** belongs in a **hook**. Keep it **near `200` lines** and push narrow guidance into **`.claude/rules/` with a `paths` glob**.
+- **Five surfaces, sorted by where the work happens, not by features.** The **terminal**, the **desktop app's local sessions** and the **IDE extension** on one computer **read the same settings files**. A **cloud session**, including one in a browser, reads **neither your local user settings nor your local plugins**, which makes the **committed project file the only configuration reaching both a teammate and a cloud run**. The **phone app is a client** for a session elsewhere rather than a place code runs, so a question about it is a question about the session on the other end.
 - **Five components by load behaviour**: **rules** load every session or on a path match; **skills** load their body on demand and **bundle scripts**, being **directories**; **commands** run when typed; **subagents** get their **own context window and tools**; **agent memory** is **written by Claude**, stored per repository, **machine-local**.
 - **`-p` runs one prompt and exits** and is the **former headless mode**; **`stream-json` streams events**; **`--json-schema` returns a validated `structured_output`**. An **unattended pipeline enforces the shape**, because **asking for a format** produces the intermittent behaviour already being reported. A **`-p` run starts in Manual** whatever the plan, and **`--bare` skips discovery** of hooks, skills, commands, subagents, plugins, MCP servers, memory and context files.
 - **Place the human gate by reversibility**: **no gate** where a **checkpoint or a diff** undoes it, a **pause plus a deny rule** where only another action can, and a **person** where nothing can. The **agent's own review is an input** to that decision, never the decision.
@@ -135,3 +157,11 @@ One **habit transfers** past the table. Before you compare options, ask what a f
 9. Subagents preserving context by keeping exploration out of the main conversation, enforcing constraints by limiting which tools they may use, and being defined as files in `.claude/agents/` for a project or `~/.claude/agents/` for every project on a machine. Anthropic, *Create custom subagents* (Claude Code Docs, accessed 2026-09-09), [https://code.claude.com/docs/en/sub-agents](https://code.claude.com/docs/en/sub-agents)
 
 10. Non-interactive runs with `-p`; `--output-format` accepting `text`, `json` and `stream-json`, the last being newline-delimited JSON used with `--verbose` and `--include-partial-messages` to receive tokens as they are generated; `--output-format json` combined with `--json-schema` returning the structured result in a `structured_output` field, with an invalid schema rejected at startup; and `--bare` skipping auto-discovery of hooks, skills, custom commands, subagents, plugins, MCP servers, auto memory and CLAUDE.md so a run behaves the same on every machine. Anthropic, *Run Claude Code programmatically* (Claude Code Docs, accessed 2026-09-09), [https://code.claude.com/docs/en/headless](https://code.claude.com/docs/en/headless)
+
+11. Claude Code running on several surfaces, named as the terminal, IDE extensions, a desktop app and the web, with the terminal CLI described as the full-featured CLI, the VS Code extension providing inline diffs, @-mentions, plan review and conversation history in the editor, and the desktop app as a standalone app for running Claude Code outside the IDE or terminal, able to review diffs visually, run multiple sessions side by side, schedule recurring tasks and start cloud sessions. Anthropic, *Overview* (Claude Code Docs, accessed 2026-11-30), [https://code.claude.com/docs/en/overview](https://code.claude.com/docs/en/overview)
+
+12. A plugin installed at user scope in the terminal, the desktop app's local sessions, or the VS Code extension being available in the other two on that computer, because all three read the same settings files. Anthropic, *Plugins overview* (Claude Code Docs, accessed 2026-11-30), [https://code.claude.com/docs/en/plugins](https://code.claude.com/docs/en/plugins)
+
+13. Cloud sessions not reading the local `~/.claude/settings.json`, and a cloud session including one in the browser at claude.ai/code not loading the plugins in local settings. Anthropic, *Hooks reference* (Claude Code Docs, accessed 2026-11-30), [https://code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
+
+14. The Claude app for iOS and Android being a client for Claude Code sessions rather than a place where code runs, reaching cloud sessions and cloud projects, a session running on the user's own machine through Remote Control, or the desktop app through Dispatch, with the app being the same for each and the three differing in where the work happens; cloud sessions running on cloud infrastructure and continuing with the laptop closed, while Remote Control and Dispatch drive the user's own machine, which must stay on. Anthropic, *Claude Code on mobile* (Claude Code Docs, accessed 2026-11-30), [https://code.claude.com/docs/en/mobile](https://code.claude.com/docs/en/mobile)

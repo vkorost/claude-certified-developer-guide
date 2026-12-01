@@ -14,11 +14,13 @@ What software is bad at is knowing the edge of what it knows. That is what the r
 
 You have the exam booked, or you are deciding whether to book it. That is the only reader considered here, and it settled every argument about what to include.
 
-The exam is **53 items in 120 minutes**, multiple choice and multiple response, each item telling you how many answers to select. It is scored 100 to 1,000 and **720 passes**. Behind it sits a published blueprint of **8 domains and 25 skills**, with a weight given for each skill rather than only for each domain, which is finer detail than most certifications hand out. This book is organised around that blueprint and the back matter maps every skill to the chapter that owns it.
+The exam is **70 items in 120 minutes**, of which **60 are scored and 10 are not**; the unscored ones are **not identified**, are mixed in with the rest, and do not affect your result, so there is nothing to do about them except budget time for every item. Items are **scenario-based multiple choice**, each one telling you how many answers to select. It is scored 100 to 1,000, **720 passes**, there are **no prerequisites**, and the credential is valid for **12 months**. Behind it sits a published blueprint of **8 domains and 24 skills**, with a weight for each **domain**. This book is organised around that blueprint and the back matter maps every skill to the chapter that owns it.
+
+**One warning about dates, because it will save you from the wrong study plan.** This book is written against the exam guide **effective 7 December 2026**, which revised the objectives, the descriptions and the sample items. The edition before it carried the **same version number, 1.1**, so the version string does not distinguish them and the **effective date is the only thing that does**. Older preparation material, including anything quoting a percentage for an individual skill, describes a blueprint that no longer exists: the previous edition had **53 items**, **25 skills** and a **weight per skill**. If a study guide tells you that evaluation and testing is worth under 3% of this exam, it is describing the old paper. The coverage map at the back cites the guide itself, by URL, so you can check the blueprint rather than take this book's word for it.
 
 One rule governed the writing. Every paragraph had to **earn its place against something the exam tests**. Not against being interesting, not against being complete, not against sounding thorough. A passage that would not help you answer something you would otherwise miss is not in here.
 
-There is good writing on building with these models and almost none of it is arranged around what you will be asked. This is not a survey. It is roughly **72,000 words** aimed at 25 named skills, which is a weekend to read and an evening to skim again. The length is a decision, not an accident: **a book you finish beats a book you admire**, and the ground is wide enough that a complete treatment would never be read by the person who most needs it.
+There is good writing on building with these models and almost none of it is arranged around what you will be asked. This is not a survey. It is roughly **86,000 words** aimed at 24 named skills, which is a weekend to read and an evening to skim again. The length is a decision, not an accident: **a book you finish beats a book you admire**, and the ground is wide enough that a complete treatment would never be read by the person who most needs it.
 
 ## What the Exam Is Actually Like
 
@@ -26,7 +28,7 @@ Two properties of this exam shape the whole book, and both are worth knowing bef
 
 **Nearly every wrong answer is a mechanism that works.** Options are not built from nonsense. They are built from real features used one step out of place: a Skill where a server was needed, a context file where a hook was needed, a retry where the failure was permanent. So knowing that a mechanism exists is worth very little here, and knowing what it is for is worth almost everything.
 
-**A third of it is not about Claude.** Domain 2 alone is **33.1%** and it covers REST semantics, versioning, review discipline and application boundaries. Domain 4, which covers evaluation, testing and debugging, is **2.6%**. That is a thirteen-fold spread, and a reader who budgets study time by how interesting a topic is will spend their evenings in the wrong place. The coverage map at the back prints every weight so you can spend them deliberately.
+**There is no domain cheap enough to skip.** The weights run from **20%** for Applications and Integration down to **8%** for Claude Code and for Security and Safety. That is a spread of **two and a half to one**, and it is the single most important thing to carry over from any older material you have read, because the previous blueprint ran thirteen to one and rewarded exactly the kind of triage this one punishes. Two domains moved far enough to invalidate an old plan on their own: **evaluation, testing and debugging went from 2.6% to 10%**, and **Claude Code from 3.1% to 8%**. If you have already revised for this exam, those two are where your notes are thinnest and the paper is heaviest. The coverage map at the back prints every weight so you can spend them deliberately.
 
 ## How a Chapter Is Built
 
@@ -48,7 +50,7 @@ A closing list called **What to Remember**. Marked densely, and written so every
 
 **With time**, read in order. The chapters follow the sequence you meet the decisions in when you build something, so each leans on the last.
 
-**Without time**, read the closing lists first, all twenty-three, then read the chapters behind any line you could not defend on your own. The book was built to survive being used that way.
+**Without time**, read the closing lists first, all twenty-five, then read the chapters behind any line you could not defend on your own. The book was built to survive being used that way.
 
 **Chasing one weakness**, go to the coverage map, find the skill, and read the chapter that owns it.
 
