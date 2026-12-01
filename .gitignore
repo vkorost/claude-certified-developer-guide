@@ -11,3 +11,9 @@ book/*.docx
 # book-pitfalls harness: both hard-code absolute machine paths.
 .claude/
 .book-pitfalls/
+
+# Local tooling, not part of the book. Checker scripts and the book-pitfalls
+# harness config live on disk for whoever is working on the manuscript and are
+# deliberately not published with it.
+tools/
+book-pitfalls.json

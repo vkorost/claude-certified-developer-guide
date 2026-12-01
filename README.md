@@ -96,19 +96,7 @@ The published blueprint lists eight domains in a fixed order, and this book does
 
 Blueprint order is a filing system. It groups skills by the department that owns them, which is the correct way to write an exam and the wrong way to learn anything, because it separates decisions that get made in the same hour and joins decisions that are months apart. Choosing a request shape and knowing who is waiting for it are one act, and the blueprint files them under different skills. So the chapters run in the order the work happens: what a call is, then what the model does with it, then what you feed it, then what you let it call, then whether it needs a loop at all, then the application around it, then everything that goes wrong, then go-live.
 
-An ordering bet like that is only defensible if it costs no coverage, so the book carries a proof of it. The [Coverage Map](./book/chapters/95-coverage-map.md) maps every blueprint skill to the chapter that owns it, and the claim is checkable rather than asserted: [`tools/check_coverage.py`](./tools/check_coverage.py) **fails if any skill is unclaimed or claimed twice**, if the map names a chapter that is not on disk, if a chapter on disk appears nowhere in the map, or if the eight domain weights do not sum to 100.
-
-```
-$ python tools/check_coverage.py book/chapters
-  skills owned        : 24
-  chapters on disk    : 25
-  domain weights      : D1 17%, D2 20%, D3 8%, D4 10%, D5 12%, D6 15%, D7 8%, D8 10%
-  weights sum         : 100%
-
-check_coverage: 0 defect(s)
-```
-
-Three other checks sit beside it, and each exists because of a defect that reached a finished book on this toolchain or its sibling. [`check_endnotes.py`](./tools/check_endnotes.py) balances every `<sup>[N]</sup>` marker against an endnote definition in the same chapter, catching the citation that was added without its note and the note nobody cited. [`check_tables.py`](./tools/check_tables.py) finds a table row separated from its table by a blank line, which renders as literal pipe characters and is invisible in the source. [`check_urls.py`](./tools/check_urls.py) verifies that all 138 cited URLs resolve, and it exists in this form because `platform.claude.com` answers **HTTP 200 for documentation pages that do not exist**, so a status check alone passes an invented citation. It applies a per-host test instead.
+An ordering bet like that is only defensible if it costs no coverage, so the book carries a proof of it. The [Coverage Map](./book/chapters/95-coverage-map.md) is generated from the blueprint and from the book's own structure, and it **fails to build if any skill is unclaimed or claimed twice**, and again if it names a chapter that is not on disk.
 
 ## The eight domains
 
