@@ -17,3 +17,6 @@ book/*.docx
 # deliberately not published with it.
 tools/
 book-pitfalls.json
+
+# Working context for Claude Code sessions. Project notes, not part of the book.
+CLAUDE.md

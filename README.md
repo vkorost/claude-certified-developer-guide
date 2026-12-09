@@ -154,7 +154,7 @@ Both are attached to the [latest release](https://github.com/vkorost/claude-cert
 - `README.md`: this file.
 - `book/chapters/`: every chapter as an individual Markdown file, plus the preface, the coverage map, and the glossary. Endnotes sit at the end of each chapter that has them, with the source URL in the note.
 - `book/Claude-Certified-Developer-Foundations-Cover.jpg`: the cover.
-- [`LICENSE`](./LICENSE): CC BY-NC-SA 4.0.
+- [`LICENSE`](./LICENSE): copyright notice. All rights reserved.
 
 The PDF and EPUB are attached to the release instead of committed. Both are already-compressed archives that git cannot delta, so committing them would store a near-complete copy per revision and grow the repository permanently.
 
@@ -184,9 +184,9 @@ I am not employed by Anthropic or any AI vendor. The book was produced independe
 
 ## License
 
-Everything here (the chapter `.md` files, this README, and the cover) is licensed under **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**. See [`LICENSE`](./LICENSE).
+Everything here (the chapter `.md` files, this README, and the cover) is **copyright 2026 Vladimir Korostyshevskiy. All rights reserved.** See [`LICENSE`](./LICENSE).
 
-You may share and adapt it for non-commercial purposes with attribution. Commercial reuse or redistribution of the written content, including republication as a book, a course, or any paid resource, is not permitted, and any derivative must carry the same license.
+No license to copy, redistribute, republish, adapt or translate the content is granted. Read it here; for anything else, ask first.
 
 ---
 
